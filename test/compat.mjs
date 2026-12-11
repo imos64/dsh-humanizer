@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { apply } from '../lib/index.js';
+let section, tool;
+const ctx = {systemPrompt:{section(x){section=x}},tools:{register(x){tool=x}}};
+apply(ctx,{enabled:true,domain:'general',voice:'Sample voice'});
+assert.equal(section.name,'dsh-humanizer:style');
+assert.match(section.text(),/Sample voice/);
+assert.equal(tool.name,'detect_ai_flavor');
+const text="In today's rapidly evolving technological landscape, it is crucial to leverage cutting-edge solutions to drive seamless operational excellence.";
+const result=await tool.execute({text},{});
+assert.ok(result.score>=0 && result.score<=100);
+assert.ok(result.hitCount>0);
+assert.deepEqual(await tool.execute({text},{}),result);
+assert.ok(tool.output.render({text},result).length);
+await assert.rejects(()=>tool.execute({text:42},{}));
+section=undefined; apply(ctx,{enabled:false}); assert.equal(section,undefined);
+console.log('PASS: style injection, opt-out, detector, deterministic result, render, input validation');

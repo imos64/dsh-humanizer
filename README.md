@@ -97,3 +97,7 @@ const r = detectAiFlavor('你的文本');
 ## License
 
 MIT
+
+## DSH 0.2.2-rc.5 compatibility fork
+
+This branch targets DSH 0.2.2-rc.5, Cordis 4.1.x and Schemastery 3.19.x. Original MIT license and detector retained. The style detector reports heuristic patterns, not proof of AI authorship. Use a separate profile for controlled benchmarks. Run `node test/compat.mjs` with the matching runtime dependencies installed. Desktop activation must be verified separately.
